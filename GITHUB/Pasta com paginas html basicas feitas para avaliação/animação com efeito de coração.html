@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animação de Coração Pulsante</title>
+  <style>
+    /* Estilos iniciais para a imagem do coração */
+    #coracao {
+      width: 100px;
+      height: 100px;
+      transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <h2>O Coração dos fatecanos bate mais forte no c.a!</h2>
+  <img id="coracao" src="img/coracao.jpg" alt="Coração">
+
+  <script>
+    let aumentar = true;
+    const coracao = document.getElementById('coracao');
+
+    function pulsar() {
+      if (aumentar) {
+        coracao.style.width = '120px';
+        coracao.style.height = '120px';
+      } else {
+        coracao.style.width = '100px';
+        coracao.style.height = '100px';
+      }
+      aumentar = !aumentar;
+    }
+
+    // Define a animação para acontecer a cada 500 milissegundos
+    setInterval(pulsar, 500);
+  </script>
+</body>
+</html>

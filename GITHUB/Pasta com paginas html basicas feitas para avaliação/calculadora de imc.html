@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo do IMC</title>
+</head>
+<body>
+  <h2>Calculadora de IMC</h2>
+  <input type="number" id="peso" placeholder="Peso (kg)" step="0.1" min="1">
+  <input type="number" id="altura" placeholder="Altura (m)" step="0.01" min="0.5" max="2.4">
+  <button onclick="calcularIMC()">Calcular IMC</button>
+  <p id="resultadoIMC"></p>
+
+  <script>
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById('peso').value);
+      const altura = parseFloat(document.getElementById('altura').value);
+
+      // Validações básicas de entrada
+      if (isNaN(peso) || isNaN(altura) || peso <= 0 || altura <= 0) {
+        alert('Por favor, insira valores válidos para peso e altura.');
+        return;
+      }
+
+      // Validação do intervalo de altura
+      if (altura > 2.4) {
+        alert('A altura máxima permitida é de 2,40 metros.');
+        return;
+      }
+
+      // Cálculo do IMC
+      const imc = peso / (altura * altura);
+
+      // Validar intervalo realista do IMC
+      if (imc < 10 || imc > 60) {
+        alert('Os valores inseridos resultam em um IMC irreal. Verifique peso e altura.');
+        return;
+      }
+
+      // Classificação do IMC
+      let classificacao = '';
+      if (imc < 18.5) {
+        classificacao = 'Abaixo do peso';
+      } else if (imc < 25) {
+        classificacao = 'Peso ideal (parabéns)';
+      } else if (imc < 30) {
+        classificacao = 'Levemente acima do peso';
+      } else if (imc < 35) {
+        classificacao = 'Obesidade grau I';
+      } else if (imc < 40) {
+        classificacao = 'Obesidade grau II (severa)';
+      } else {
+        classificacao = 'Obesidade III (mórbida)';
+      }
+
+      // Exibir resultado
+      document.getElementById('resultadoIMC').innerText = `IMC = ${imc.toFixed(1)} - ${classificacao}`;
+    }
+  </script>
+</body>
+</html>

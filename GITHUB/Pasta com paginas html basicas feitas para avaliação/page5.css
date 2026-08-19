@@ -1,0 +1,11 @@
+.slideshow-container {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    margin: auto;
+}
+
+.slide {
+    width: 50%;
+    display: none;
+}

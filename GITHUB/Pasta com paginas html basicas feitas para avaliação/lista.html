@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista VIP</title>
+</head>
+<body>
+  <h2>Lista VIP da audição 444</h2>
+  <textarea id="nomes" placeholder="Digite os nomes separados por vírgulas..."></textarea>
+  <button onclick="mostrarLista()">Mostrar Lista</button>
+  <ul id="listaNomes"></ul>
+
+  <script>
+    function mostrarLista() {
+      const nomesInput = document.getElementById('nomes').value;
+      const nomesArray = nomesInput.split(',').map(nome => nome.trim().toUpperCase()).filter(nome => nome);
+      nomesArray.sort();
+      
+      const listaNomes = document.getElementById('listaNomes');
+      listaNomes.innerHTML = '';  // Limpa a lista antes de exibir
+
+      nomesArray.forEach(nome => {
+        const item = document.createElement('li');
+        item.textContent = nome;
+        listaNomes.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
